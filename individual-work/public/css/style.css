@@ -1,0 +1,421 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f6f3ee;
+    color: #2b2b2b;
+    line-height: 1.5;
+}
+
+a {
+    color: #7b4b2a;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* шапка */
+
+.header {
+    background: #4a2f1d;
+    color: #fff;
+}
+
+.header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+.logo {
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+.nav a,
+.link-button {
+    color: #f3e3d3;
+    text-decoration: none;
+}
+
+.nav a:hover,
+.link-button:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.nav__admin {
+    background: #b5651d;
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+.nav__logout {
+    margin: 0;
+}
+
+.link-button {
+    background: none;
+    border: none;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+
+.main {
+    padding-top: 24px;
+    padding-bottom: 40px;
+    min-height: 70vh;
+}
+
+.footer {
+    background: #e8e0d6;
+    padding: 16px 0;
+    color: #666;
+    font-size: 14px;
+}
+
+/* главная */
+
+.hero {
+    background: #fff;
+    border-radius: 8px;
+    padding: 32px;
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    margin-top: 0;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stats__item {
+    background: #fff;
+    border-radius: 8px;
+    padding: 16px;
+    color: #666;
+}
+
+.stats__item b {
+    display: block;
+    font-size: 28px;
+    color: #4a2f1d;
+}
+
+.genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    list-style: none;
+    padding: 0;
+}
+
+/* карточки */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.card--link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.card--link:hover {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.card__title {
+    margin: 0 0 4px;
+    font-size: 18px;
+}
+
+.card__author {
+    margin: 0 0 8px;
+    color: #666;
+}
+
+.tag {
+    display: inline-block;
+    background: #f0e6da;
+    border-radius: 12px;
+    padding: 2px 10px;
+    font-size: 13px;
+    margin: 2px 2px 0 0;
+}
+
+.tag--green {
+    background: #dcefd9;
+}
+
+.tag--grey {
+    background: #e5e5e5;
+}
+
+.muted {
+    color: #888;
+}
+
+/* формы */
+
+.form,
+.search-form {
+    background: #fff;
+    border-radius: 8px;
+    padding: 24px;
+    max-width: 640px;
+}
+
+.form--narrow {
+    max-width: 420px;
+}
+
+.search-form {
+    max-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px 16px;
+    margin-bottom: 16px;
+}
+
+.search-form .field {
+    margin-bottom: 0;
+    flex: 1 1 180px;
+}
+
+.search-form .field--small {
+    flex: 0 1 100px;
+}
+
+.search-form__buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+}
+
+fieldset.field {
+    border: none;
+    padding: 0;
+}
+
+.field label,
+.field legend {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+select,
+textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font: inherit;
+    background: #fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #b5651d;
+    border-color: transparent;
+}
+
+input.invalid,
+select.invalid,
+textarea.invalid {
+    border-color: #c0392b;
+    background: #fff5f5;
+}
+
+.field__error {
+    color: #c0392b;
+    font-size: 14px;
+    min-height: 0;
+}
+
+.radio,
+.checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 16px;
+    font-weight: normal !important;
+}
+
+.checkbox {
+    margin-bottom: 16px;
+}
+
+.search-form .checkbox {
+    margin-bottom: 8px;
+}
+
+.button {
+    display: inline-block;
+    background: #7b4b2a;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 9px 18px;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #5e3920;
+}
+
+.button--light {
+    background: #e8e0d6;
+    color: #2b2b2b;
+}
+
+.button--light:hover {
+    background: #d8cdbf;
+}
+
+.button--danger {
+    background: #c0392b;
+}
+
+.button--danger:hover {
+    background: #962d22;
+}
+
+.button--small {
+    padding: 4px 10px;
+    font-size: 14px;
+}
+
+.inline-form {
+    display: inline-flex;
+    gap: 6px;
+    align-items: flex-start;
+    margin: 0 0 16px;
+}
+
+.table .inline-form {
+    margin: 0;
+}
+
+.table .inline-form input,
+.table .inline-form select {
+    width: auto;
+}
+
+/* сообщения */
+
+.alert {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+.alert--success {
+    background: #dcefd9;
+    color: #255d1f;
+}
+
+.alert--error {
+    background: #f8d7d3;
+    color: #8a1f14;
+}
+
+/* страница книги и таблицы */
+
+.book {
+    background: #fff;
+    border-radius: 8px;
+    padding: 24px;
+    margin-top: 12px;
+}
+
+.details th {
+    text-align: left;
+    padding: 4px 24px 4px 0;
+    color: #666;
+    font-weight: normal;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.actions form {
+    margin: 0;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+}
+
+.table th,
+.table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.table th {
+    background: #f0e6da;
+}
+
+.nowrap {
+    white-space: nowrap;
+}
