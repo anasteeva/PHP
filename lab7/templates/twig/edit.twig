@@ -1,0 +1,9 @@
+{% extends 'layout.twig' %}
+
+{% block content %}
+    <h2>{{ formTitle }}</h2>
+
+    {% include 'form.twig' %}
+
+    <p><a href="index.php?engine=twig">Назад к списку</a></p>
+{% endblock %}

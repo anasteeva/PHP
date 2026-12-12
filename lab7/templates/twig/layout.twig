@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}{{ title }}{% endblock %}</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Дневник чтения</h1>
+    <nav>
+        <a href="index.php?engine=twig">Все книги</a>
+        <span class="engine">
+            Шаблоны:
+            <a href="index.php?engine=native">PHP</a> |
+            <a href="index.php?engine=twig" class="active">Twig</a>
+        </span>
+    </nav>
+</header>
+
+<main class="wide">
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    {% block footer %}USM &copy; 2026, шаблоны Twig{% endblock %}
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+    "name": "student/lab7",
+    "description": "Дневник чтения, лабораторная работа 7",
+    "require": {
+        "php": ">=8.1",
+        "twig/twig": "^3.0"
+    }
+}

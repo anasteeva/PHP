@@ -1,0 +1,74 @@
+{% extends 'layout.twig' %}
+
+{% block content %}
+    <form action="index.php" method="GET" class="sort-form">
+        <input type="hidden" name="engine" value="twig">
+
+        <input type="text" name="q" placeholder="Поиск по названию, автору, отзыву"
+               value="{{ search }}" class="search">
+
+        <label for="sort">Сортировать по</label>
+        <select id="sort" name="sort">
+            {% for key, name in sortFields %}
+                <option value="{{ key }}" {{ sort == key ? 'selected' }}>{{ name }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="order">
+            <option value="asc" {{ order == 'asc' ? 'selected' }}>по возрастанию</option>
+            <option value="desc" {{ order == 'desc' ? 'selected' }}>по убыванию</option>
+        </select>
+
+        <button type="submit">Применить</button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Автор</th>
+            <th>Жанр</th>
+            <th>Метки</th>
+            <th>Оценка</th>
+            <th>Дата прочтения</th>
+            <th>Отзыв</th>
+            <th>Добавлено</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for book in books %}
+            <tr>
+                <td>{{ book.id }}</td>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.genre_name }}</td>
+                <td>{{ book.tags_text }}</td>
+                <td class="stars">{{ book.rating|stars }}</td>
+                <td>{{ book.read_date|date('d.m.Y') }}</td>
+                <td>{{ book.review|nl2br }}</td>
+                <td>{{ book.created_at }}</td>
+                <td class="actions">
+                    <a href="edit.php?id={{ book.id }}&engine=twig" class="button">Редактировать</a>
+
+                    <form action="index.php?engine=twig" method="POST"
+                          onsubmit="return confirm('Удалить книгу?')">
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="id" value="{{ book.id }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrfToken }}">
+                        <button type="submit" class="delete">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="10">Книг не найдено</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>{{ formTitle }}</h2>
+    {% include 'form.twig' %}
+{% endblock %}

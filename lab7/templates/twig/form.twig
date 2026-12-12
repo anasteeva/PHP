@@ -1,0 +1,85 @@
+{% if errors is not empty %}
+    <p class="error-box">Форма заполнена с ошибками</p>
+{% endif %}
+
+<form action="{{ formAction }}" method="POST" class="book-form">
+    <input type="hidden" name="csrf_token" value="{{ csrfToken }}">
+
+    <div class="field">
+        <label for="title">Название</label>
+        <input type="text" id="title" name="title" required minlength="2" maxlength="100"
+               value="{{ old.title ?? '' }}">
+        {% if errors.title is defined %}
+            <span class="error">{{ errors.title }}</span>
+        {% endif %}
+    </div>
+
+    <div class="field">
+        <label for="author">Автор</label>
+        <input type="text" id="author" name="author" required minlength="2" maxlength="100"
+               value="{{ old.author ?? '' }}">
+        {% if errors.author is defined %}
+            <span class="error">{{ errors.author }}</span>
+        {% endif %}
+    </div>
+
+    <div class="field">
+        <label for="genre_id">Жанр</label>
+        <select id="genre_id" name="genre_id" required>
+            <option value="">Выберите жанр</option>
+            {% for genre in genres %}
+                <option value="{{ genre.id }}" {{ genre.id ~ '' == (old.genre_id ?? '') ~ '' ? 'selected' }}>
+                    {{ genre.name }}
+                </option>
+            {% endfor %}
+        </select>
+        {% if errors.genre_id is defined %}
+            <span class="error">{{ errors.genre_id }}</span>
+        {% endif %}
+    </div>
+
+    <div class="field">
+        <span class="label">Метки</span>
+        {% for key, name in tags %}
+            <label class="inline">
+                <input type="checkbox" name="tags[]" value="{{ key }}" {{ key in old.tags ? 'checked' }}>
+                {{ name }}
+            </label>
+        {% endfor %}
+        {% if errors.tags is defined %}
+            <span class="error">{{ errors.tags }}</span>
+        {% endif %}
+    </div>
+
+    <div class="field">
+        <span class="label">Оценка</span>
+        {% for i in 1..5 %}
+            <label class="inline">
+                <input type="radio" name="rating" value="{{ i }}" required {{ i ~ '' == (old.rating ?? '') ~ '' ? 'checked' }}>
+                {{ i }}
+            </label>
+        {% endfor %}
+        {% if errors.rating is defined %}
+            <span class="error">{{ errors.rating }}</span>
+        {% endif %}
+    </div>
+
+    <div class="field">
+        <label for="read_date">Дата прочтения</label>
+        <input type="date" id="read_date" name="read_date" required max="{{ 'now'|date('Y-m-d') }}"
+               value="{{ old.read_date ?? '' }}">
+        {% if errors.read_date is defined %}
+            <span class="error">{{ errors.read_date }}</span>
+        {% endif %}
+    </div>
+
+    <div class="field">
+        <label for="review">Отзыв</label>
+        <textarea id="review" name="review" rows="5" required minlength="10" maxlength="1000">{{ old.review ?? '' }}</textarea>
+        {% if errors.review is defined %}
+            <span class="error">{{ errors.review }}</span>
+        {% endif %}
+    </div>
+
+    <button type="submit">{{ buttonText }}</button>
+</form>
